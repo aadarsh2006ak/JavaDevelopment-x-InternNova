@@ -38,17 +38,27 @@
 - **Assignment Report** (`Assignment_Report.md`, `Assignment_Report.html`) - Full assignment documentation with required explanations.
 - **Helper Runner** (`run_all.bat`) - Interactive console menu to compile and run any task.
 
+### 📂 [Week 4: Exception Handling & Collections](./week-4%20Exception%20Handling%20and%20Collections/)
+- **Task 1: Exception Handling — Safe Calculator** (`Task1.java`) - Robust calculator handling `ArithmeticException` and `InputMismatchException` without abnormal termination.
+- **Task 2: Collections — Student Names** (`Task2.java`) - Dynamic student registry using `ArrayList<String>` demonstrating adding, searching, and removing.
+- **Task 3: HashSet — Unique Courses** (`Task3.java`) - Course catalog demonstrating hashing and automatic duplicate element rejection.
+- **Task 4: HashMap — Student Records** (`Task4.java`) - Key-value pair storage (Student ID to Student Name) with $O(1)$ operations.
+- **Task 5: StringBuilder — Text Manipulation** (`Task5.java`) - High-performance string manipulation via mutable buffer (`append`, `insert`, `replace`, `reverse`).
+- **Task 6: Mini Java Project — Student Record Manager** (`Task6.java`) - Production-grade console application integrating Exception Handling, `HashMap`, `HashSet`, and `StringBuilder`.
+- **Assignment Report** (`Assignment_Report.md`, `Assignment_Report.html`) - Comprehensive assignment report with test screenshots and concept explanations.
+- **Helper Runner** (`run_all.bat`) - Interactive console menu to compile and run any task.
+
 ---
 
 ## 🚀 How to Run the Programs
 
 ```powershell
-# Navigate to a week directory (e.g., Week 3)
-cd "week-3 Object Oriented Programming"
+# Navigate to a week directory (e.g., Week 4)
+cd "week-4 Exception Handling and Collections"
 
 # Compile all tasks
 javac Task1.java Task2.java Task3.java Task4.java Task5.java Task6.java
 
-# Run any task (e.g., Task 1)
-java Task1
+# Run any task (e.g., Task 6 Mini Project)
+java Task6
 ```

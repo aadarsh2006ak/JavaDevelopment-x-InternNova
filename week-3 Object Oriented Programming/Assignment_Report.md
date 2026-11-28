@@ -645,3 +645,4 @@ Maturity Amount      : Rs. 36238.49
 ### Brief Explanation of Encapsulation and Abstraction
 1. **Encapsulation:** Protects internal data by making fields `private` and exposing public getter/setter and business methods (`deposit`, `withdraw`) with validation logic to safeguard object integrity.
 2. **Abstraction:** Hides underlying implementation complexity and displays only necessary features. The abstract class `Account` defines a contract (`calculateInterest()`) without implementation details, forcing subclasses (`SavingsAccount`) to supply the concrete formula while sharing general methods (`displayAccountPolicy()`).
+

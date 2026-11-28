@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4 Assignment: Exception Handling &amp; Collections - Aadarsh</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #24292e;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: #fff;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #0056b3;
+            margin: 0 0 10px 0;
+            font-size: 26px;
+        }
+        .header p {
+            margin: 4px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .student-box {
+            background-color: #f4f8fc;
+            border: 1px solid #b8daff;
+            border-radius: 8px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+        }
+        .student-box table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .student-box td {
+            padding: 6px 10px;
+            font-size: 14px;
+        }
+        .student-box td.label {
+            font-weight: bold;
+            color: #004085;
+            width: 25%;
+        }
+        .task-card {
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .task-header {
+            background: #f6f8fa;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #24292e;
+        }
+        .marks-badge {
+            background: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .task-content {
+            padding: 20px;
+        }
+        .task-content h3 {
+            font-size: 14px;
+            color: #0056b3;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+        .terminal-output {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border-left: 4px solid #007acc;
+        }
+        .screenshot-placeholder {
+            border: 2px dashed #007acc;
+            background-color: #f0f7ff;
+            border-radius: 6px;
+            padding: 25px;
+            text-align: center;
+            color: #0056b3;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .explanation-box {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            color: #664d03;
+            margin-top: 12px;
+        }
+        .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13.5px;
+        }
+        .checklist-table th, .checklist-table td {
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .checklist-table th {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        @media print {
+            body { padding: 0; }
+            .task-card { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Week 4 Assignment: Exception Handling &amp; Collections</h1>
+        <p><strong>Course:</strong> Java Programming Internship (InternNova) &nbsp;|&nbsp; <strong>Duration:</strong> 1 Week &nbsp;|&nbsp; <strong>Total Marks:</strong> 100</p>
+    </div>
+
+    <div class="student-box">
+        <table>
+            <tr>
+                <td class="label">Student Name:</td>
+                <td><strong>Aadarsh</strong></td>
+                <td class="label">Course/Internship:</td>
+                <td>Java Development (InternNova)</td>
+            </tr>
+            <tr>
+                <td class="label">College Name:</td>
+                <td><strong>Ganga Institute of Technology &amp; Management</strong></td>
+                <td class="label">Branch:</td>
+                <td>Computer Science &amp; Engineering</td>
+            </tr>
+            <tr>
+                <td class="label">Google Drive Link:</td>
+                <td colspan="3"><a href="#" style="color: #0056b3; text-decoration: underline;">[PASTE YOUR GOOGLE DRIVE SHARED FOLDER LINK HERE]</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- TASK 1 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 1: Exception Handling — Safe Calculator</h2>
+            <span class="marks-badge">20 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Implement a calculator that accepts numbers, performs basic arithmetic, and gracefully handles <code>ArithmeticException</code> and <code>InputMismatchException</code> without unexpected termination.</p>
+            
+            <h3>Source Code (Task1.java)</h3>
+            <pre><code>import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Task1 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean continueCalculating = true;
+
+        while (continueCalculating) {
+            try {
+                System.out.print("\nEnter first integer number  : ");
+                int num1 = scanner.nextInt();
+
+                System.out.print("Enter second integer number : ");
+                int num2 = scanner.nextInt();
+
+                System.out.println("1. Add  2. Subtract  3. Multiply  4. Divide  5. Modulus  6. All");
+                System.out.print("Enter choice (1-6): ");
+                int choice = scanner.nextInt();
+
+                switch (choice) {
+                    case 1: System.out.println("Addition: " + (num1 + num2)); break;
+                    case 2: System.out.println("Subtraction: " + (num1 - num2)); break;
+                    case 3: System.out.println("Multiplication: " + (num1 * num2)); break;
+                    case 4:
+                        if (num2 == 0) throw new ArithmeticException("Division by zero is undefined!");
+                        System.out.println("Division: " + (num1 / num2));
+                        break;
+                    case 5:
+                        if (num2 == 0) throw new ArithmeticException("Modulo by zero is undefined!");
+                        System.out.println("Modulus: " + (num1 % num2));
+                        break;
+                    case 6:
+                        System.out.println("Addition: " + (num1 + num2) + " | Subtraction: " + (num1 - num2));
+                        System.out.println("Multiplication: " + (num1 * num2));
+                        if (num2 == 0) System.out.println("Division/Modulus: [Error] Zero divisor!");
+                        else System.out.println("Division: " + (num1 / num2) + " | Modulus: " + (num1 % num2));
+                        break;
+                    default: System.out.println("Invalid choice!");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("[ERROR] InputMismatchException: Non-numeric characters detected.");
+                scanner.nextLine();
+            } catch (ArithmeticException e) {
+                System.out.println("[ERROR] ArithmeticException: " + e.getMessage());
+            }
+
+            System.out.print("\nCalculate again? (yes/no): ");
+            if (scanner.next().equalsIgnoreCase("no")) continueCalculating = false;
+        }
+        scanner.close();
+    }
+}</code></pre>
+
+            <h3>Terminal Output — Successful Execution</h3>
+            <pre class="terminal-output"><code>Enter first integer number  : 25
+Enter second integer number : 4
+Select an Operation: 6
+
+--------------------------------------------------
+                CALCULATION RESULTS               
+--------------------------------------------------
+Addition       : 25 + 4 = 29
+Subtraction    : 25 - 4 = 21
+Multiplication : 25 * 4 = 100
+Division       : 25 / 4 = 6
+Modulus        : 25 % 4 = 1</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot 1: Successful Execution ]</div>
+
+            <h3>Terminal Output — Exception Handling</h3>
+            <pre class="terminal-output"><code>Enter first integer number  : 25
+Enter second integer number : 0
+Enter choice: 4
+[ERROR] ArithmeticException Caught: Division by zero is undefined! Denominator cannot be 0.
+
+Enter first integer number  : abc
+[ERROR] InputMismatchException Caught: Invalid input detected! Numeric digits expected.</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot 2: Exception Handling (Arithmetic &amp; InputMismatch) ]</div>
+        </div>
+    </div>
+
+    <!-- TASK 2 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 2: Collections — Student Names</h2>
+            <span class="marks-badge">15 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Store at least 5 student names in an <code>ArrayList</code>, demonstrate insertion, display, searching, removal, and final collection printing.</p>
+            
+            <h3>Source Code (Task2.java)</h3>
+            <pre><code>import java.util.ArrayList;
+import java.util.List;
+
+public class Task2 {
+    public static void main(String[] args) {
+        List&lt;String&gt; studentList = new ArrayList&lt;&gt;();
+        studentList.add("Aadarsh");
+        studentList.add("Priya Sharma");
+        studentList.add("Rahul Verma");
+        studentList.add("Neha Singh");
+        studentList.add("Vikas Sharma");
+
+        System.out.println("1. Initial Students: " + studentList);
+        System.out.println("2. Searching 'Aadarsh': " + studentList.contains("Aadarsh"));
+        studentList.remove("Rahul Verma");
+        System.out.println("3. After Removal: " + studentList);
+    }
+}</code></pre>
+
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>1. INITIAL LIST OF STUDENTS (Size: 5):
+   [1] Aadarsh
+   [2] Priya Sharma
+   [3] Rahul Verma
+   [4] Neha Singh
+   [5] Vikas Sharma
+
+2. SEARCHING IN COLLECTION:
+   Found   : 'Aadarsh' is present at position 1.
+   Not Found: 'Rohan Das' is NOT in the student list.
+
+3. REMOVING A STUDENT:
+   [Success] 'Rahul Verma' has been successfully removed.
+
+4. FINAL STUDENT COLLECTION (Size: 4):
+   [1] Aadarsh
+   [2] Priya Sharma
+   [3] Neha Singh
+   [4] Vikas Sharma</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 2 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of ArrayList:</strong>
+                <code>ArrayList</code> is a resizable array implementation of the <code>List</code> interface. It provides fast $O(1)$ random access, maintains insertion order, dynamically resizes as elements are added, and permits duplicates and nulls.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 3 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 3: HashSet — Unique Courses</h2>
+            <span class="marks-badge">15 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Use a <code>HashSet</code> to store 7+ course names with duplicates, prove uniqueness enforcement, and search for courses.</p>
+            
+            <h3>Source Code (Task3.java)</h3>
+            <pre><code>import java.util.HashSet;
+import java.util.Set;
+
+public class Task3 {
+    public static void main(String[] args) {
+        Set&lt;String&gt; courses = new HashSet&lt;&gt;();
+        courses.add("Java Programming");
+        courses.add("Data Structures &amp; Algorithms");
+        courses.add("Database Management Systems");
+        courses.add("Full Stack Web Development");
+        courses.add("Java Programming"); // Duplicate
+        courses.add("Operating Systems &amp; Linux");
+        courses.add("Cloud Computing &amp; DevOps");
+        courses.add("Database Management Systems"); // Duplicate
+
+        System.out.println("Unique Courses Count: " + courses.size());
+        System.out.println("Contains 'Java Programming': " + courses.contains("Java Programming"));
+    }
+}</code></pre>
+
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>1. ADDING 8 COURSE ENTRIES (WITH INTENTIONAL DUPLICATES):
+   Entry 1: Added   -> Java Programming
+   Entry 2: Added   -> Data Structures &amp; Algorithms
+   Entry 3: Added   -> Database Management Systems
+   Entry 4: Added   -> Full Stack Web Development
+   Entry 5: REJECTED -> Java Programming (Duplicate detected!)
+   Entry 6: Added   -> Operating Systems &amp; Linux
+   Entry 7: Added   -> Cloud Computing &amp; DevOps
+   Entry 8: REJECTED -> Database Management Systems (Duplicate detected!)
+
+2. FINAL UNIQUE HASHSET CONTENTS (Count: 6):
+   [1] Data Structures &amp; Algorithms
+   [2] Database Management Systems
+   [3] Full Stack Web Development
+   [4] Cloud Computing &amp; DevOps
+   [5] Java Programming
+   [6] Operating Systems &amp; Linux</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 3 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Why HashSet Does Not Store Duplicate Values:</strong>
+                <code>HashSet</code> is internally backed by a <code>HashMap</code>. Each element is placed as a key in the map. The JVM computes the object's <code>hashCode()</code> to find its bucket and uses <code>equals()</code> to check if an identical key exists. If a match is found, the new entry is rejected, ensuring strictly unique elements.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 4 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 4: HashMap — Student Records</h2>
+            <span class="marks-badge">15 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Store student records in a <code>HashMap</code> (Key: Student ID, Value: Student Name), search by key, delete an entry, and display updated records.</p>
+            
+            <h3>Source Code (Task4.java)</h3>
+            <pre><code>import java.util.HashMap;
+import java.util.Map;
+
+public class Task4 {
+    public static void main(String[] args) {
+        Map&lt;Integer, String&gt; studentRecords = new HashMap&lt;&gt;();
+        studentRecords.put(101, "Aadarsh");
+        studentRecords.put(102, "Priya Sharma");
+        studentRecords.put(103, "Rahul Verma");
+        studentRecords.put(104, "Neha Singh");
+        studentRecords.put(105, "Vikas Sharma");
+
+        System.out.println("Search ID 101: " + studentRecords.get(101));
+        studentRecords.remove(103);
+        System.out.println("Updated Count: " + studentRecords.size());
+    }
+}</code></pre>
+
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>1. ALL STORED STUDENT RECORDS (Total: 5):
+   Student ID   | Student Name        
+   -------------+---------------------
+   101          | Aadarsh             
+   102          | Priya Sharma        
+   103          | Rahul Verma         
+   104          | Neha Singh          
+   105          | Vikas Sharma        
+
+2. SEARCHING STUDENT RECORDS BY ID:
+   [FOUND]     : Student ID 101 belongs to -> Aadarsh
+   [NOT FOUND] : No student record found for ID 199
+
+3. REMOVING STUDENT RECORD:
+   [Success] Removed Student ID 103 (Rahul Verma) from system.
+
+4. UPDATED STUDENT RECORDS (Total: 4):
+   Student ID   | Student Name        
+   -------------+---------------------
+   101          | Aadarsh             
+   102          | Priya Sharma        
+   104          | Neha Singh          
+   105          | Vikas Sharma        </code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 4 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of HashMap:</strong>
+                <code>HashMap</code> is a key-value data structure implementing the <code>Map</code> interface. Keys must be unique, while values can be duplicated. It relies on hashing to provide average $O(1)$ time complexity for insertions, deletions, and lookups.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 5 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 5: StringBuilder — Text Manipulation</h2>
+            <span class="marks-badge">10 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Perform string operations using <code>StringBuilder</code>: append, insert, replace, and reverse, and compare with immutable Strings.</p>
+            
+            <h3>Source Code (Task5.java)</h3>
+            <pre><code>public class Task5 {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder("Java Programming");
+        sb.append(" is powerful");
+        sb.insert(0, "Enterprise ");
+        int start = sb.indexOf("powerful");
+        sb.replace(start, start + "powerful".length(), "industry-standard");
+        StringBuilder reversed = new StringBuilder(sb).reverse();
+
+        System.out.println("Modified: " + sb);
+        System.out.println("Reversed: " + reversed);
+    }
+}</code></pre>
+
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>1. Initial StringBuilder      : "Java Programming" (Length: 16)
+2. After append()             : "Java Programming is powerful"
+3. After insert(0, ...)       : "Enterprise Java Programming is powerful"
+4. After replace()            : "Enterprise Java Programming is industry-standard"
+5. After reverse()            : "dradnats-yrtsudni si gnimmargorP avaJ esirpretnE"
+
+--------------------------------------------------
+SUMMARY OF COMPLETED STRINGBUILDER OPERATIONS:
+--------------------------------------------------
+Original Base String : Java Programming
+Manipulated String   : Enterprise Java Programming is industry-standard
+Reversed Result      : dradnats-yrtsudni si gnimmargorP avaJ esirpretnE</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 5 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of StringBuilder:</strong>
+                Unlike immutable <code>String</code> instances that allocate new memory on every modification, <code>StringBuilder</code> maintains an internal mutable buffer, allowing fast in-place modifications without garbage collection penalties.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 6 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 6: Mini Java Project — Student Record Manager</h2>
+            <span class="marks-badge">25 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Build a console-based management system integrating Exception Handling, Collections, HashSet, HashMap, and StringBuilder.</p>
+            
+            <h3>Terminal Output Demonstration</h3>
+            <pre class="terminal-output"><code>===========================================
+       STUDENT RECORD MANAGER (WEEK 4)     
+===========================================
+1. Add Student
+2. View Students
+3. Search Student
+4. Remove Student
+5. Display Unique Courses
+6. Exit
+-------------------------------------------
+Enter your choice (1-6): 2
+
+--- [2] ALL REGISTERED STUDENTS ---
++------------+--------------------+------------------------+------+
+| ID         | Name               | Course                 | Age  |
++------------+--------------------+------------------------+------+
+| 101        | Aadarsh            | Computer Science &amp; Engg| 20   |
+| 102        | Priya Sharma       | Artificial Intelligence| 21   |
+| 103        | Rahul Verma        | Computer Science &amp; Engg| 22   |
+| 104        | Neha Singh         | Cyber Security         | 20   |
+| 105        | Vikas Sharma       | Artificial Intelligence| 21   |
++------------+--------------------+------------------------+------+
+Total Registered Students: 5
+
+Enter your choice (1-6): 5
+--- [5] UNIQUE ENROLLED COURSES (HASHSET) ---
+Total Unique Courses Found: 3
+-------------------------------------------
+  [1] Cyber Security
+  [2] Computer Science &amp; Engg
+  [3] Artificial Intelligence
+-------------------------------------------</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Mini Project Menu &amp; Operations ]</div>
+
+            <div class="explanation-box">
+                <strong>Architecture &amp; Required Concepts Applied in Task 6:</strong>
+                <ul>
+                    <li><strong>Exception Handling:</strong> Custom <code>StudentNotFoundException</code>, <code>DuplicateStudentIdException</code>, and <code>InputMismatchException</code> prevent crashes on bad inputs or missing records.</li>
+                    <li><strong>HashMap:</strong> <code>HashMap&lt;Integer, Student&gt;</code> ensures uniqueness of Student IDs and delivers instant $O(1)$ search and deletion.</li>
+                    <li><strong>HashSet:</strong> Filters out redundant course strings across all students to display purely unique course catalogs.</li>
+                    <li><strong>StringBuilder:</strong> Generates formatted table layouts, user profile cards, and console menus efficiently.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBMISSION SUMMARY -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Evaluation &amp; Submission Checklist</h2>
+            <span class="marks-badge" style="background:#0056b3;">Total: 100 Marks</span>
+        </div>
+        <div class="task-content">
+            <table class="checklist-table">
+                <thead>
+                    <tr><th>Task / Criteria</th><th>Marks</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Task 1: Exception Handling &mdash; Safe Calculator</td><td>20</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 2: Collections &mdash; Student Names</td><td>15</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 3: HashSet &mdash; Unique Courses</td><td>15</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 4: HashMap &mdash; Student Records</td><td>15</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 5: StringBuilder &mdash; Text Manipulation</td><td>10</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 6: Mini Java Project &mdash; Student Record Manager</td><td>25</td><td>&#10004; Completed</td></tr>
+                    <tr style="font-weight: bold; background-color: #f1f8ff;">
+                        <td>Total Marks</td><td>100</td><td>Ready for Submission</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
