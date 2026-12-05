@@ -48,17 +48,26 @@
 - **Assignment Report** (`Assignment_Report.md`, `Assignment_Report.html`) - Comprehensive assignment report with test screenshots and concept explanations.
 - **Helper Runner** (`run_all.bat`) - Interactive console menu to compile and run any task.
 
+### 📂 [Week 5: Advanced Java](./week-5%20Advanced%20Java/)
+- **Task 1: Packages — Organizing Java Code** (`studentmanagement/Student.java`, `Task1.java`) - Custom `studentmanagement` package imported and accessed from an external class.
+- **Task 2: Interface — Payment System** (`Task2.java`) - `Payment` interface implemented differently by `UPIPayment` and `CardPayment`.
+- **Task 3: Abstract Classes — Shape Calculator** (`Task3.java`) - Abstract `Shape` class extended by `Circle` and `Rectangle`.
+- **Task 4: File Handling — Student Records** (`Task4.java`, `students.txt`) - Creates, writes, and reads student records from `students.txt` with `IOException` handling.
+- **Task 5: Multithreading Basics** (`Task5.java`) - Demonstrates concurrent execution using both `Thread` subclassing and `Runnable`.
+- **Assignment Report** (`Assignment_Report.md`, `Assignment_Report.html`) - Full assignment documentation with explanations.
+- **Helper Runner** (`run_all.bat`) - Interactive console menu to compile and run any task.
+
 ---
 
 ## 🚀 How to Run the Programs
 
 ```powershell
-# Navigate to a week directory (e.g., Week 4)
-cd "week-4 Exception Handling and Collections"
+# Navigate to a week directory (e.g., Week 5)
+cd "week-5 Advanced Java"
 
 # Compile all tasks
-javac Task1.java Task2.java Task3.java Task4.java Task5.java Task6.java
+javac studentmanagement\Student.java Task1.java Task2.java Task3.java Task4.java Task5.java
 
-# Run any task (e.g., Task 6 Mini Project)
-java Task6
+# Run any task (e.g., Task 1)
+java Task1
 ```

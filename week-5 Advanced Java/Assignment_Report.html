@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5 Assignment: Advanced Java - Aadarsh</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #24292e;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: #fff;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #0056b3;
+            margin: 0 0 10px 0;
+            font-size: 26px;
+        }
+        .header p {
+            margin: 4px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .student-box {
+            background-color: #f4f8fc;
+            border: 1px solid #b8daff;
+            border-radius: 8px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+        }
+        .student-box table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .student-box td {
+            padding: 6px 10px;
+            font-size: 14px;
+        }
+        .student-box td.label {
+            font-weight: bold;
+            color: #004085;
+            width: 25%;
+        }
+        .task-card {
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .task-header {
+            background: #f6f8fa;
+            border-bottom: 1px solid #e1e4e8;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #24292e;
+        }
+        .marks-badge {
+            background: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .task-content {
+            padding: 20px;
+        }
+        .task-content h3 {
+            font-size: 14px;
+            color: #0056b3;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+        .terminal-output {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border-left: 4px solid #007acc;
+        }
+        .screenshot-placeholder {
+            border: 2px dashed #007acc;
+            background-color: #f0f7ff;
+            border-radius: 6px;
+            padding: 25px;
+            text-align: center;
+            color: #0056b3;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .explanation-box {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            color: #664d03;
+            margin-top: 12px;
+        }
+        .checklist-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13.5px;
+        }
+        .checklist-table th, .checklist-table td {
+            border: 1px solid #dee2e6;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .checklist-table th {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        @media print {
+            body { padding: 0; }
+            .task-card { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Week 5 Assignment: Advanced Java</h1>
+        <p><strong>Course:</strong> Java Programming Internship (InternNova) &nbsp;|&nbsp; <strong>Duration:</strong> 1 Week &nbsp;|&nbsp; <strong>Marks:</strong> 100</p>
+    </div>
+
+    <div class="student-box">
+        <table>
+            <tr>
+                <td class="label">Student Name:</td>
+                <td><strong>Aadarsh</strong></td>
+                <td class="label">Course/Internship:</td>
+                <td>Java Development (InternNova)</td>
+            </tr>
+            <tr>
+                <td class="label">College Name:</td>
+                <td><strong>Ganga Institute of Technology &amp; Management</strong></td>
+                <td class="label">Branch:</td>
+                <td>Computer Science &amp; Engineering</td>
+            </tr>
+            <tr>
+                <td class="label">GitHub Repository:</td>
+                <td colspan="3"><a href="https://github.com/aadarsh2006ak/JavaDevelopment-x-InternNova" style="color: #0056b3; text-decoration: underline;">https://github.com/aadarsh2006ak/JavaDevelopment-x-InternNova</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- TASK 1 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 1: Packages — Organizing Java Code</h2>
+            <span class="marks-badge">15 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Create a custom Java package <code>studentmanagement</code> containing a <code>Student</code> class, import it into an external file <code>Task1.java</code>, instantiate objects, and display student details.</p>
+            
+            <h3>Source Code (studentmanagement/Student.java &amp; Task1.java)</h3>
+            <pre><code>// File: studentmanagement/Student.java
+package studentmanagement;
+
+public class Student {
+    private int studentId;
+    private String studentName;
+    private String course;
+
+    public Student(int studentId, String studentName, String course) {
+        this.studentId = studentId;
+        this.studentName = studentName;
+        this.course = course;
+    }
+
+    public void displayInfo() {
+        System.out.println("--------------------------------------------------");
+        System.out.println("Student ID   : " + studentId);
+        System.out.println("Student Name : " + studentName);
+        System.out.println("Course       : " + course);
+    }
+}
+
+// File: Task1.java
+import studentmanagement.Student;
+
+public class Task1 {
+    public static void main(String[] args) {
+        Student s1 = new Student(101, "Aadarsh", "B.Tech Computer Science &amp; Engineering");
+        Student s2 = new Student(102, "Priya Sharma", "B.Tech Artificial Intelligence");
+        s1.displayInfo();
+        s2.displayInfo();
+    }
+}</code></pre>
+
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>==================================================
+       TASK 1: PACKAGES - STUDENT MANAGEMENT      
+==================================================
+Displaying Student Details (Imported from 'studentmanagement'):
+--------------------------------------------------
+Student ID   : 101
+Student Name : Aadarsh
+Course       : B.Tech Computer Science &amp; Engineering
+--------------------------------------------------
+Student ID   : 102
+Student Name : Priya Sharma
+Course       : B.Tech Artificial Intelligence
+==================================================</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 1 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of Packages:</strong>
+                A package in Java is a namespace that organizes related classes and interfaces into directories. Declared using the <code>package</code> keyword and accessed externally via <code>import</code>, packages prevent naming conflicts, improve modularity, and enforce access protection.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 2 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 2: Interface — Payment System</h2>
+            <span class="marks-badge">20 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Define a <code>Payment</code> interface with <code>pay()</code> and <code>showPaymentDetails()</code>, and implement it differently in <code>UPIPayment</code> and <code>CardPayment</code>.</p>
+            
+            <h3>Source Code (Task2.java)</h3>
+            <pre><code>interface Payment {
+    void pay(double amount);
+    void showPaymentDetails();
+}
+
+class UPIPayment implements Payment {
+    // Implements instant UPI PIN settlement
+}
+
+class CardPayment implements Payment {
+    // Implements masked card &amp; 3D-Secure OTP settlement
+}</code></pre>
+
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>==================================================
+        TASK 2: INTERFACE - PAYMENT SYSTEM        
+==================================================
+1. Executing UPI Payment:
+[UPI] Processing Rs. 2500.00 via UPI ID 'aadarsh@okaxis'...
+[UPI] Payment successful! Verified via 6-digit UPI PIN.
+--------------------------------------------------
+Payment Mode   : Unified Payments Interface (UPI)
+Payer Name     : Aadarsh
+UPI ID         : aadarsh@okaxis
+Amount Paid    : Rs. 2500.00
+Status         : Success (Instant UPI Settlement)
+
+2. Executing Card Payment:
+[CARD] Authorizing Rs. 7499.50 on VISA Card (XXXX-XXXX-XXXX-6789)...
+[CARD] Payment authorized and settled!
+--------------------------------------------------
+Payment Mode   : Debit / Credit Card (VISA)
+Card Holder    : Aadarsh
+Card Number    : XXXX-XXXX-XXXX-6789
+Amount Paid    : Rs. 7499.50
+Status         : Success (3D-Secure OTP Verified)
+==================================================</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 2 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of Interfaces:</strong>
+                An interface specifies a strict behavioral contract without method bodies. Classes use <code>implements</code> to provide concrete implementations. Interfaces enable 100% abstraction, multiple inheritance of type, and loose coupling across payment implementations.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 3 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 3: Abstract Classes — Shape Calculator</h2>
+            <span class="marks-badge">20 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Create an abstract class <code>Shape</code> with an abstract method <code>calculateArea()</code> and a normal method <code>displayMessage()</code>, extended by <code>Circle</code> and <code>Rectangle</code>.</p>
+            
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>==================================================
+      TASK 3: ABSTRACT CLASSES - SHAPE AREA       
+==================================================
+Calculating area for shape: Circle
+Radius          : 7.00 units
+Calculated Area : 153.94 sq. units
+--------------------------------------------------
+Calculating area for shape: Rectangle
+Dimensions      : 12.50 x 8.00 units
+Calculated Area : 100.00 sq. units
+==================================================</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 3 Terminal Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of Abstract Classes:</strong>
+                An abstract class cannot be instantiated directly and serves as a shared base class. It combines concrete methods (like <code>displayMessage()</code>) with abstract methods (<code>calculateArea()</code>) that subclasses must override via <code>extends</code>.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 4 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 4: File Handling — Student Records</h2>
+            <span class="marks-badge">20 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Create <code>students.txt</code>, write student records (ID, Name, Course, Marks), read them back, and print to the console with <code>IOException</code> handling.</p>
+            
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>==================================================
+       TASK 4: FILE HANDLING - STUDENT RECORDS    
+==================================================
+[INFO] File created: students.txt
+[SUCCESS] Successfully wrote 4 student records to students.txt
+
+--------------------------------------------------
+         READING CONTENTS FROM students.txt
+--------------------------------------------------
+ID  | Name         | Course     | Marks
+----+--------------+------------+------
+101 | Aadarsh      | B.Tech CSE | 92.5
+102 | Priya Sharma | B.Tech AI  | 89.0
+103 | Rahul Verma  | B.Tech IT  | 85.5
+104 | Neha Singh   | B.Tech CSE | 94.0
+==================================================</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 4 Terminal Output &amp; Created students.txt ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of File Handling:</strong>
+                Java File Handling (<code>java.io</code>) enables persistent disk I/O using <code>FileWriter</code>/<code>BufferedWriter</code> for writing and <code>FileReader</code>/<code>BufferedReader</code> for reading. <code>try-with-resources</code> automatically closes streams and safely catches <code>IOException</code>.
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK 5 -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Task 5: Multithreading Basics — Multiple Tasks</h2>
+            <span class="marks-badge">15 Marks</span>
+        </div>
+        <div class="task-content">
+            <h3>Objective</h3>
+            <p>Create and start two independent threads: Thread 1 prints numbers 1–10, and Thread 2 prints <code>"Learning Java Multithreading"</code> multiple times.</p>
+            
+            <h3>Terminal Output</h3>
+            <pre class="terminal-output"><code>==================================================
+     TASK 5: MULTITHREADING BASICS - 2 THREADS    
+==================================================
+Starting Thread 1 and Thread 2 concurrently...
+
+[Thread-2 | Message]  -&gt; Learning Java Multithreading (1/5)
+[Thread-1 | Numbers]  -&gt; 1
+[Thread-1 | Numbers]  -&gt; 2
+[Thread-2 | Message]  -&gt; Learning Java Multithreading (2/5)
+[Thread-1 | Numbers]  -&gt; 3
+[Thread-2 | Message]  -&gt; Learning Java Multithreading (3/5)
+[Thread-1 | Numbers]  -&gt; 4
+[Thread-1 | Numbers]  -&gt; 5
+[Thread-2 | Message]  -&gt; Learning Java Multithreading (4/5)
+[Thread-1 | Numbers]  -&gt; 6
+[Thread-2 | Message]  -&gt; Learning Java Multithreading (5/5)
+[Thread-1 | Numbers]  -&gt; 7
+[Thread-1 | Numbers]  -&gt; 8
+[Thread-1 | Numbers]  -&gt; 9
+[Thread-1 | Numbers]  -&gt; 10
+
+Both threads have finished execution!
+==================================================</code></pre>
+
+            <div class="screenshot-placeholder">[ Screenshot of Task 5 Concurrent Output ]</div>
+
+            <div class="explanation-box">
+                <strong>Brief Explanation of Multithreading:</strong>
+                Multithreading enables concurrent execution of multiple tasks within a single process. Threads can be created by extending <code>Thread</code> or implementing <code>Runnable</code>. Calling <code>start()</code> spawns a new execution stack so the JVM scheduler can interleave both threads concurrently.
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBMISSION SUMMARY -->
+    <div class="task-card">
+        <div class="task-header">
+            <h2>Evaluation &amp; Submission Checklist</h2>
+            <span class="marks-badge" style="background:#0056b3;">Week 5 Complete</span>
+        </div>
+        <div class="task-content">
+            <table class="checklist-table">
+                <thead>
+                    <tr><th>Task / Criteria</th><th>Marks</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Task 1: Packages &mdash; Organizing Java Code</td><td>15</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 2: Interface &mdash; Payment System</td><td>20</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 3: Abstract Classes &mdash; Shape Calculator</td><td>20</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 4: File Handling &mdash; Student Records (<code>students.txt</code>)</td><td>20</td><td>&#10004; Completed</td></tr>
+                    <tr><td>Task 5: Multithreading Basics &mdash; Multiple Tasks</td><td>15</td><td>&#10004; Completed</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

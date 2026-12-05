@@ -1,0 +1,6 @@
+ID  | Name         | Course     | Marks
+----+--------------+------------+------
+101 | Aadarsh      | B.Tech CSE | 92.5
+102 | Priya Sharma | B.Tech AI  | 89.0
+103 | Rahul Verma  | B.Tech IT  | 85.5
+104 | Neha Singh   | B.Tech CSE | 94.0
